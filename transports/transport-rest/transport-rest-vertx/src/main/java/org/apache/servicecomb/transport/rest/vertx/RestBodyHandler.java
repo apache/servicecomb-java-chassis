@@ -23,6 +23,7 @@ package org.apache.servicecomb.transport.rest.vertx;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -261,7 +262,7 @@ public class RestBodyHandler implements BodyHandler {
         isMultipart = false;
         isUrlEncoded = false;
       } else {
-        final String lowerCaseContentType = contentType.toLowerCase();
+        final String lowerCaseContentType = contentType.toLowerCase(Locale.US);
         isMultipart = lowerCaseContentType.startsWith(HttpHeaderValues.MULTIPART_FORM_DATA.toString());
         isUrlEncoded = lowerCaseContentType.startsWith(HttpHeaderValues.APPLICATION_X_WWW_FORM_URLENCODED.toString());
       }
